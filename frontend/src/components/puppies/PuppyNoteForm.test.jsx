@@ -44,6 +44,17 @@ describe('PuppyNoteForm', () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
+  it('rejects a phone number that contains no digits', () => {
+    const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
+    render(<PuppyNoteForm puppy={puppy} />);
+    fillRequiredFields();
+    fireEvent.change(screen.getByLabelText(/Phone number/), { target: { value: '-------' } });
+    fireEvent.click(screen.getByRole('button', { name: /Send my note in WhatsApp/i }));
+
+    expect(screen.getByText('Please enter a valid phone number.')).toBeInTheDocument();
+    expect(openSpy).not.toHaveBeenCalled();
+  });
+
   it('opens a prefilled puppy-specific WhatsApp message after valid input', () => {
     const popup = { opener: window };
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(popup);
