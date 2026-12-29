@@ -20,7 +20,7 @@ export const goneHomePuppies = goneHomeOrder
 export function getPuppyBySlug(slug) { return slug ? allPuppies.find(p => p.slug === slug) ?? null : null; }
 export function getAdjacentAvailablePuppies(slug) {
   const index=availablePuppies.findIndex(p=>p.slug===slug);
-  if(index<0||availablePuppies.length<2) return {previous:null,next:null};
+  if(availablePuppies.length<2) return {previous:null,next:null};
   return {previous:availablePuppies[(index-1+availablePuppies.length)%availablePuppies.length],next:availablePuppies[(index+1)%availablePuppies.length]};
 }
 export function toPuppyCardData(p) {
