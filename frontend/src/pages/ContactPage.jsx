@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PageIntro from '../components/shared/PageIntro';
 import PuppyMascot from '../components/puppies/PuppyMascot';
+import { isValidEmail, isValidPhone } from '../utils/enquiryValidation';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 
 const contactPuppyOptions = [
@@ -30,13 +31,12 @@ const contactImage = {
 function validateFields(fields) {
   const errors = {};
   const name = fields.name.trim();
-  const phone = fields.phone.trim().replace(/[\s()-]/g, '');
 
   if (name.length < 2) errors.name = 'Please enter your name (at least 2 characters).';
   if (name.length > 80) errors.name = 'Please keep your name to 80 characters or fewer.';
   if (!fields.phone.trim()) errors.phone = 'Please enter your phone number.';
-  else if (!/^\+?[0-9]{7,15}$/.test(phone)) errors.phone = 'Please enter a valid phone number with country code.';
-  if (fields.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
+  else if (!isValidPhone(fields.phone)) errors.phone = 'Please enter a valid phone number with country code.';
+  if (fields.email.trim() && !isValidEmail(fields.email)) {
     errors.email = 'Please enter a valid email address.';
   }
   if (fields.area.length > 80) errors.area = 'Please keep your area to 80 characters or fewer.';

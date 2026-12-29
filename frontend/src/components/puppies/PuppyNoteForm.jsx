@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isValidEmail, isValidPhone } from '../../utils/enquiryValidation';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
 
 export default function PuppyNoteForm({ puppy, stamp }) {
@@ -20,8 +21,8 @@ export default function PuppyNoteForm({ puppy, stamp }) {
     const nextErrors = {};
     if (!fields.name.trim()) nextErrors.name = 'Please enter your name.';
     if (!fields.phone.trim()) nextErrors.phone = 'Please enter your phone number.';
-    else if (!/^[+()\d\s.-]{7,25}$/.test(fields.phone.trim())) nextErrors.phone = 'Please enter a valid phone number.';
-    if (fields.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
+    else if (!isValidPhone(fields.phone)) nextErrors.phone = 'Please enter a valid phone number.';
+    if (fields.email.trim() && !isValidEmail(fields.email)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
     setErrors(nextErrors);
