@@ -47,7 +47,6 @@ export default function PuppyGallery({ puppy }) {
         if (typeof dialog.close === 'function') dialog.close();
         else dialog.removeAttribute('open');
       }
-      document.body.style.overflow = previousOverflow;
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
   }, [lightboxOpen]);
@@ -64,7 +63,7 @@ export default function PuppyGallery({ puppy }) {
   };
   const failedActive = Boolean(failed[mediaKey]);
   const hasActiveUrl = typeof active.url === 'string' && active.url.length > 0;
-  const move = (step) => setActiveIndex((current) => (current + step + media.length) % media.length);
+  const move = (step) => setActiveIndex((current) => (current + step) % media.length);
   const openLightbox = () => {
     stageVideoRef.current?.pause();
     setLightboxOpen(true);

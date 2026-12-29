@@ -42,7 +42,6 @@ export default function PuppyNoteForm({ puppy, stamp }) {
     ].filter(Boolean).join('\n');
 
     const opened = window.open(getWhatsAppUrl(message), '_blank');
-    if (opened) opened.opener = null;
     setNotice(opened
       ? 'WhatsApp opened with your note. Please send the message there to contact TeddyPups.'
       : 'Your note is ready, but the browser blocked the new tab. Use the WhatsApp enquiry link above to send it.');
